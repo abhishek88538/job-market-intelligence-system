@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Job Market Intelligence AI - Salary Predictor &amp; NLP Skill Engine</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <!-- Background Gradient Glows -->
+    <div class="glow-bg glow-1"></div>
+    <div class="glow-bg glow-2"></div>
+
+    <div class="app-container">
+        <!-- Header -->
+        <header class="app-header">
+            <div class="brand">
+                <div class="logo-icon">💼</div>
+                <div>
+                    <h1>Job Market Intelligence AI</h1>
+                    <p class="subtitle">Real-Time NLP Skill Mining, ML Salary Analytics &amp; Resume Gap Engine</p>
+                </div>
+            </div>
+            <div class="header-badge" id="header-badge">
+                <span class="pulse-dot"></span>
+                <span id="model-badge-text">Model R²: <strong>--</strong> &bull; <strong>--</strong> Postings</span>
+            </div>
+        </header>
+
+        <!-- Market KPI Strip -->
+        <section class="kpi-strip">
+            <div class="card kpi-card">
+                <span class="kpi-label">Total Job Postings</span>
+                <strong class="kpi-value" id="kpi-postings">--</strong>
+            </div>
+            <div class="card kpi-card">
+                <span class="kpi-label">Avg Annual Salary</span>
+                <strong class="kpi-value" id="kpi-avg-salary">--</strong>
+            </div>
+            <div class="card kpi-card">
+                <span class="kpi-label">Top Demanded Skill</span>
+                <strong class="kpi-value" id="kpi-top-skill">--</strong>
+            </div>
+            <div class="card kpi-card">
+                <span class="kpi-label">Max Compensation</span>
+                <strong class="kpi-value" id="kpi-max-salary">--</strong>
+            </div>
+        </section>
+
+        <!-- Mode Navigation -->
+        <nav class="mode-tabs" role="tablist">
+            <button type="button" class="mode-tab active" data-tab="salary-tab">🤖 ML Salary Predictor</button>
+            <button type="button" class="mode-tab" data-tab="resume-tab">🎯 Resume &amp; Skill Gap Analyzer</button>
+            <button type="button" class="mode-tab" data-tab="market-tab">📊 Market &amp; NLP Intelligence</button>
+        </nav>
+
+        <!-- TAB 1: ML SALARY PREDICTOR -->
+        <div class="tab-panel active" id="salary-tab">
+            <main class="dashboard-grid">
+                <!-- Left Column: Role & Skill Controls -->
+                <section class="card input-card">
+                    <div class="card-header">
+                        <h2>Candidate &amp; Role Profile</h2>
+                        <span class="hint">Configure parameters or pick a preset</span>
+                    </div>
+
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="role-select">Target Job Role</label>
+                            <select id="role-select" class="glass-select"></select>
+                        </div>
+
+                        <div class="form-grid-2">
+                            <div class="form-group">
+                                <label for="exp-select">Experience Level</label>
+                                <select id="exp-select" class="glass-select"></select>
+                            </div>
+                            <div class="form-group">
+                                <label for="loc-select">Job Location</label>
+                                <select id="loc-select" class="glass-select"></select>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <div class="label-row">
+                                <label>Technical Skills (<span id="selected-skill-count">0</span> selected)</label>
+                                <button type="button" id="clear-skills-btn" class="btn-text">Clear Skills</button>
+                            </div>
+                            <div class="skills-selector" id="skills-selector">
+                                <!-- Dynamic toggle chips rendered by JS -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <button type="button" id="predict-btn" class="btn-primary">
+                        <span class="btn-icon">⚡</span>
+                        <span class="btn-text-content">Predict Annual Salary</span>
+                    </button>
+
+                    <!-- Quick Presets -->
+                    <div class="presets-section">
+                        <h3>Try Quick Role Presets</h3>
+                        <div class="preset-chips">
+                            <button type="button" class="chip salary-preset"
+                                data-role="Machine Learning Engineer"
+                                data-exp="Senior Level"
+                                data-loc="San Francisco, CA"
+                                data-skills="python,pytorch,scikit-learn,docker,kubernetes,aws,mlflow">
+                                🤖 Senior ML Engineer (SF)
+                            </button>
+                            <button type="button" class="chip salary-preset"
+                                data-role="Data Scientist"
+                                data-exp="Mid Level"
+                                data-loc="Remote"
+                                data-skills="python,sql,scikit-learn,pandas,machine learning,tableau">
+                                📊 Mid Data Scientist (Remote)
+                            </button>
+                            <button type="button" class="chip salary-preset"
+                                data-role="AI Research Engineer"
+                                data-exp="Lead / Principal"
+                                data-loc="New York, NY"
+                                data-skills="python,pytorch,deep learning,nlp,scikit-learn,docker">
+                                🧠 Lead AI Researcher (NYC)
+                            </button>
+                            <button type="button" class="chip salary-preset"
+                                data-role="Data Engineer"
+                                data-exp="Mid Level"
+                                data-loc="Seattle, WA"
+                                data-skills="python,sql,snowflake,dbt,airflow,kafka,aws">
+                                🛠️ Data Engineer (Seattle)
+                            </button>
+                            <button type="button" class="chip salary-preset"
+                                data-role="Data Analyst"
+                                data-exp="Entry Level"
+                                data-loc="Austin, TX"
+                                data-skills="sql,python,tableau,power bi,pandas,data visualization">
+                                📈 Entry Data Analyst (Austin)
+                            </button>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Right Column: Prediction Results & Experience Breakdown -->
+                <section class="results-column">
+                    <div class="card result-card" id="salary-result-card">
+                        <div class="placeholder-state" id="salary-placeholder">
+                            <div class="placeholder-icon">💰</div>
+                            <h3>Ready for Salary Estimation</h3>
+                            <p>Select a role, location, and skill stack on the left, then click <strong>Predict Annual Salary</strong>.</p>
+                        </div>
+
+                        <div class="active-result-state hidden" id="salary-active-result">
+                            <div class="result-top">
+                                <div class="emoji-badge" id="salary-emoji-badge">💼</div>
+                                <div class="result-info">
+                                    <span class="badge-tag" id="salary-tier-tag">Market Competitive</span>
+                                    <h2 id="predicted-salary-val">$0</h2>
+                                    <p class="emotion-desc" id="salary-tier-desc">Estimated annual base compensation (USD)</p>
+                                </div>
+                            </div>
+
+                            <div class="salary-meta-grid">
+                                <div class="meta-pill-box">
+                                    <span class="meta-box-label">Estimated Range (±MAE)</span>
+                                    <strong id="salary-range-val">--</strong>
+                                </div>
+                                <div class="meta-pill-box">
+                                    <span class="meta-box-label">Role Market Average</span>
+                                    <strong id="role-avg-val">--</strong>
+                                </div>
+                                <div class="meta-pill-box">
+                                    <span class="meta-box-label">vs Role Baseline</span>
+                                    <strong id="role-delta-val">--</strong>
+                                </div>
+                            </div>
+
+                            <div class="confidence-container">
+                                <div class="confidence-header">
+                                    <span>Model Explanatory Power (R² Score)</span>
+                                    <span class="confidence-val" id="model-r2-val">--</span>
+                                </div>
+                                <div class="confidence-bar-track">
+                                    <div class="confidence-bar-fill" id="model-r2-bar" style="width: 0%;"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Experience Progression Breakdown Card -->
+                    <div class="card breakdown-card">
+                        <div class="card-header">
+                            <h2>Compensation by Experience Level</h2>
+                            <span class="hint">Same role, location &amp; skillset progression</span>
+                        </div>
+                        <div class="breakdown-list" id="exp-breakdown-list">
+                            <div class="breakdown-placeholder">Experience progression bars will appear here after prediction.</div>
+                        </div>
+                    </div>
+                </section>
+            </main>
+        </div>
+
+        <!-- TAB 2: RESUME & SKILL GAP ANALYZER -->
+        <div class="tab-panel" id="resume-tab">
+            <main class="dashboard-grid">
+                <section class="card input-card">
+                    <div class="card-header">
+                        <h2>Resume &amp; Profile NLP Mining</h2>
+                        <span class="hint">Paste resume text to benchmark against a role</span>
+                    </div>
+
+                    <div class="form-group" style="margin-bottom: 1rem;">
+                        <label for="resume-role-select">Target Role Benchmark</label>
+                        <select id="resume-role-select" class="glass-select"></select>
+                    </div>
+
+                    <div class="textarea-wrapper">
+                        <textarea id="resume-input" placeholder="Paste your resume summary or skills here... (e.g. 'Data Scientist experienced in Python, SQL, PyTorch, scikit-learn, Docker, and AWS...')" maxlength="3000"></textarea>
+                        <div class="textarea-footer">
+                            <span id="char-count">0 / 3000 characters</span>
+                            <button type="button" id="clear-resume-btn" class="btn-text">Clear</button>
+                        </div>
+                    </div>
+
+                    <button type="button" id="analyze-resume-btn" class="btn-primary">
+                        <span class="btn-icon">🔍</span>
+                        <span class="btn-text-content">Analyze Skill Match</span>
+                    </button>
+
+                    <div class="presets-section">
+                        <h3>Try Sample Candidate Profiles</h3>
+                        <div class="preset-chips">
+                            <button type="button" class="chip resume-preset"
+                                data-role="Data Scientist"
+                                data-text="Data Scientist with 4 years of experience in Python, SQL, pandas, numpy, scikit-learn, statistics, A/B testing, and data visualization using Tableau. Built predictive models and communicated insights to cross-functional agile teams.">
+                                📊 Data Scientist Profile
+                            </button>
+                            <button type="button" class="chip resume-preset"
+                                data-role="Machine Learning Engineer"
+                                data-text="ML Engineer proficient in Python, PyTorch, TensorFlow, FastAPI, Docker, Kubernetes, AWS, CI/CD, Git, and MLflow for deploying scalable machine learning pipelines.">
+                                🤖 ML Engineer Profile
+                            </button>
+                            <button type="button" class="chip resume-preset"
+                                data-role="Data Engineer"
+                                data-text="Data Engineer skilled in SQL, Python, Spark, Airflow, Kafka, dbt, Snowflake, PostgreSQL, and AWS data lakes.">
+                                🛠️ Data Engineer Profile
+                            </button>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="results-column">
+                    <div class="card result-card">
+                        <div class="placeholder-state" id="resume-placeholder">
+                            <div class="placeholder-icon">🎯</div>
+                            <h3>Ready for Skill Gap Analysis</h3>
+                            <p>Select a target role, paste your resume text, and click <strong>Analyze Skill Match</strong>.</p>
+                        </div>
+
+                        <div class="active-result-state hidden" id="resume-active-result">
+                            <div class="result-top">
+                                <div class="emoji-badge" id="resume-emoji-badge">🏆</div>
+                                <div class="result-info">
+                                    <span class="badge-tag" id="resume-tier-tag">Strong Fit</span>
+                                    <h2 id="resume-score-heading">0% Match</h2>
+                                    <p class="emotion-desc" id="resume-tier-desc">Role alignment summary</p>
+                                </div>
+                            </div>
+
+                            <div class="confidence-container">
+                                <div class="confidence-header">
+                                    <span>Role Skill Alignment Score</span>
+                                    <span class="confidence-val" id="resume-score-val">0%</span>
+                                </div>
+                                <div class="confidence-bar-track">
+                                    <div class="confidence-bar-fill" id="resume-score-bar" style="width: 0%;"></div>
+                                </div>
+                            </div>
+
+                            <div class="skill-gap-columns">
+                                <div>
+                                    <h4 class="gap-heading matched">✅ Matched &amp; Detected Skills</h4>
+                                    <div class="tag-cloud" id="matched-skills-cloud"></div>
+                                </div>
+                                <div>
+                                    <h4 class="gap-heading missing">⚠️ Missing Role Skills</h4>
+                                    <div class="tag-cloud" id="missing-skills-cloud"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card breakdown-card">
+                        <div class="card-header">
+                            <h2>Target Role Top Skill Demand</h2>
+                            <span class="hint">Frequency across postings for target role</span>
+                        </div>
+                        <div class="breakdown-list" id="resume-breakdown-list">
+                            <div class="breakdown-placeholder">Role skill benchmarks will appear here after analysis.</div>
+                        </div>
+                    </div>
+                </section>
+            </main>
+        </div>
+
+        <!-- TAB 3: MARKET & NLP INTELLIGENCE -->
+        <div class="tab-panel" id="market-tab">
+            <main class="dashboard-grid">
+                <section class="card breakdown-card">
+                    <div class="card-header">
+                        <h2>🔥 Top Demanded Tech Skills</h2>
+                        <span class="hint">NLP extracted frequency &amp; average pay</span>
+                    </div>
+                    <div class="breakdown-list" id="market-skills-list">
+                        <div class="breakdown-placeholder">Loading NLP skill demand...</div>
+                    </div>
+                </section>
+
+                <section class="results-column">
+                    <div class="card breakdown-card">
+                        <div class="card-header">
+                            <h2>💰 Average Salary by Job Role</h2>
+                            <span class="hint">Annual base salary benchmarks (USD)</span>
+                        </div>
+                        <div class="breakdown-list" id="market-roles-list">
+                            <div class="breakdown-placeholder">Loading role salary benchmarks...</div>
+                        </div>
+                    </div>
+
+                    <div class="card breakdown-card">
+                        <div class="card-header">
+                            <h2>📍 Top Hiring Locations</h2>
+                            <span class="hint">Posting volume &amp; average compensation</span>
+                        </div>
+                        <div class="breakdown-list" id="market-locations-list">
+                            <div class="breakdown-placeholder">Loading location distribution...</div>
+                        </div>
+                    </div>
+                </section>
+            </main>
+        </div>
+
+        <!-- Bottom Section: History Log -->
+        <section class="card history-card">
+            <div class="card-header">
+                <h2>Analysis &amp; Prediction History Log</h2>
+                <button type="button" id="clear-history-btn" class="btn-text">Clear History</button>
+            </div>
+            <div class="history-table-wrapper">
+                <table class="history-table">
+                    <thead>
+                        <tr>
+                            <th>Type</th>
+                            <th>Role / Input Summary</th>
+                            <th>Prediction / Result</th>
+                            <th>Metric / Benchmark</th>
+                            <th>Timestamp</th>
+                        </tr>
+                    </thead>
+                    <tbody id="history-tbody">
+                        <tr class="empty-row">
+                            <td colspan="5">No predictions yet. Try predicting a salary or analyzing a resume above!</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="app-footer">
+            <p>Job Market Intelligence AI &bull; Built with Python, Flask, Scikit-Learn &amp; NLP Skill Taxonomy &bull; Abhishek Mishra</p>
+        </footer>
+    </div>
+
+    <!-- Custom JS -->
+    <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
