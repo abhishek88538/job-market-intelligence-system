@@ -70,6 +70,18 @@ streamlit run streamlit_app.py
 
 ---
 
+## ☁️ Cloud Deployment
+
+- **Render (`render.yaml`):** Connect this repository on Render for automatic deployment via `gunicorn`.
+- **Railway / Heroku (`Procfile`):** Uses `web: gunicorn app:app --bind 0.0.0.0:$PORT --workers 2 --timeout 120`.
+- **Docker (`Dockerfile`):**
+  ```bash
+  docker build -t job-market-intelligence .
+  docker run -p 5000:5000 job-market-intelligence
+  ```
+
+---
+
 ## 🧪 Running Unit Tests
 
 ```bash
