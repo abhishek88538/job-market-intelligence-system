@@ -50,7 +50,8 @@ class SalaryModelTrainer:
         skill_cols = [f"skill_{s}" for s in self.top_skills]
 
         X = df[categorical_cols + skill_cols].copy()
-        y = df["annual_salary_usd"]
+        salary_col = "annual_salary_inr" if "annual_salary_inr" in df.columns else "annual_salary_usd"
+        y = df[salary_col]
 
         return X, y, categorical_cols, skill_cols
 

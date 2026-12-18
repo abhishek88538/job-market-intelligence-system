@@ -20,8 +20,9 @@ JOB_ROLES = [
 ]
 
 LOCATIONS = [
-    "San Francisco, CA", "New York, NY", "Austin, TX", "Seattle, WA",
-    "Boston, MA", "Chicago, IL", "Remote", "London, UK", "Bengaluru, India"
+    "Bengaluru, India", "Mumbai, India", "Pune, India", "Gurugram, India",
+    "Noida, India", "Remote", "San Francisco, CA", "New York, NY",
+    "Austin, TX", "Seattle, WA", "Boston, MA", "Chicago, IL", "London, UK"
 ]
 
 COMPANIES = [
@@ -32,19 +33,35 @@ COMPANIES = [
 
 EXPERIENCE_LEVELS = ["Entry Level", "Mid Level", "Senior Level", "Lead / Principal"]
 
-# Base Salary Ranges (USD per year) by Role & Experience
+# Base Salary Ranges (INR per year) by Role & Experience
 BASE_SALARY_MAP = {
-    "Data Scientist": (95000, 160000),
-    "Senior Data Scientist": (145000, 210000),
-    "Machine Learning Engineer": (110000, 185000),
-    "Data Engineer": (90000, 155000),
-    "Senior Data Engineer": (140000, 200000),
-    "AI Research Engineer": (130000, 230000),
-    "Full Stack Developer": (85000, 150000),
-    "Backend Software Engineer": (90000, 160000),
-    "DevOps / MLOps Engineer": (105000, 175000),
-    "Data Analyst": (65000, 110000),
-    "Lead Analytics Engineer": (135000, 195000)
+    "Data Scientist": (900000, 1700000),
+    "Senior Data Scientist": (1600000, 2800000),
+    "Machine Learning Engineer": (1100000, 2100000),
+    "Data Engineer": (800000, 1500000),
+    "Senior Data Engineer": (1500000, 2600000),
+    "AI Research Engineer": (1800000, 3200000),
+    "Full Stack Developer": (650000, 1300000),
+    "Backend Software Engineer": (750000, 1450000),
+    "DevOps / MLOps Engineer": (950000, 1750000),
+    "Data Analyst": (450000, 850000),
+    "Lead Analytics Engineer": (1400000, 2400000)
+}
+
+LOCATION_MULTIPLIERS = {
+    "Bengaluru, India": 1.15,
+    "Mumbai, India": 1.15,
+    "Gurugram, India": 1.12,
+    "Pune, India": 1.05,
+    "Noida, India": 1.05,
+    "Remote": 1.05,
+    "San Francisco, CA": 1.45,
+    "New York, NY": 1.40,
+    "Seattle, WA": 1.38,
+    "Boston, MA": 1.30,
+    "Austin, TX": 1.25,
+    "Chicago, IL": 1.22,
+    "London, UK": 1.32,
 }
 
 ROLE_SKILLS_POOL = {
@@ -78,14 +95,14 @@ class JobDataGenerator:
             company = random.choice(COMPANIES)
             exp_level = random.choice(EXPERIENCE_LEVELS)
 
-            # Salary calculation based on role, exp, and skills
+            # Salary calculation in INR based on role, experience, and location
             min_sal, max_sal = BASE_SALARY_MAP[role]
             exp_mult = {"Entry Level": 0.85, "Mid Level": 1.0, "Senior Level": 1.25, "Lead / Principal": 1.45}[exp_level]
-            loc_mult = 1.2 if location in ["San Francisco, CA", "New York, NY", "Seattle, WA"] else 1.0
+            loc_mult = LOCATION_MULTIPLIERS.get(location, 1.0)
 
             base_sal = random.randint(min_sal, max_sal) * exp_mult * loc_mult
-            # Add slight noise
-            annual_salary = int(base_sal + random.randint(-4000, 6000))
+            # Add slight noise in INR
+            annual_salary = int(base_sal + random.randint(-60000, 90000))
 
             # Select skills for role
             pool = ROLE_SKILLS_POOL[role]
@@ -108,7 +125,7 @@ class JobDataGenerator:
                 "company": company,
                 "location": location,
                 "experience_level": exp_level,
-                "annual_salary_usd": annual_salary,
+                "annual_salary_inr": annual_salary,
                 "posting_date": post_date.strftime("%Y-%m-%d"),
                 "job_description": description
             })

@@ -96,12 +96,14 @@ def _build_market_stats(df: pd.DataFrame, top_skills: List[str], metrics: Dict[s
             "top_skill_frequencies": [],
         }
 
+    salary_col = "annual_salary_inr" if "annual_salary_inr" in df.columns else "annual_salary_usd"
+
     all_skills = [s for skills in df["extracted_skills"] for s in skills]
     skill_counts = pd.Series(all_skills).value_counts() if all_skills else pd.Series(dtype=int)
     top_skill = str(skill_counts.index[0]) if not skill_counts.empty else "python"
 
     role_stats = (
-        df.groupby("job_title")["annual_salary_usd"]
+        df.groupby("job_title")[salary_col]
         .agg(["mean", "count"])
         .reset_index()
         .sort_values(by="mean", ascending=False)
@@ -117,7 +119,7 @@ def _build_market_stats(df: pd.DataFrame, top_skills: List[str], metrics: Dict[s
     ]
 
     loc_stats = (
-        df.groupby("location")["annual_salary_usd"]
+        df.groupby("location")[salary_col]
         .agg(["count", "mean"])
         .reset_index()
         .sort_values(by="count", ascending=False)
@@ -135,7 +137,7 @@ def _build_market_stats(df: pd.DataFrame, top_skills: List[str], metrics: Dict[s
     top_skill_frequencies = []
     for skill, freq in skill_counts.head(15).items():
         has_skill = df["extracted_skills"].apply(lambda s_list: skill in s_list)
-        avg_sal = float(df.loc[has_skill, "annual_salary_usd"].mean())
+        avg_sal = float(df.loc[has_skill, salary_col].mean())
         category = SKILL_EXTRACTOR.skill_to_category.get(skill, "Other")
         top_skill_frequencies.append(
             {
@@ -150,13 +152,14 @@ def _build_market_stats(df: pd.DataFrame, top_skills: List[str], metrics: Dict[s
 
     return {
         "model_name": "Random Forest Regressor",
+        "currency": "INR",
         "metrics": metrics,
         "total_postings": int(len(df)),
-        "avg_salary": round(float(df["annual_salary_usd"].mean()), 0),
-        "avg_salary_formatted": format_currency(float(df["annual_salary_usd"].mean())),
-        "max_salary": round(float(df["annual_salary_usd"].max()), 0),
-        "max_salary_formatted": format_currency(float(df["annual_salary_usd"].max())),
-        "min_salary": round(float(df["annual_salary_usd"].min()), 0),
+        "avg_salary": round(float(df[salary_col].mean()), 0),
+        "avg_salary_formatted": format_currency(float(df[salary_col].mean())),
+        "max_salary": round(float(df[salary_col].max()), 0),
+        "max_salary_formatted": format_currency(float(df[salary_col].max())),
+        "min_salary": round(float(df[salary_col].min()), 0),
         "top_skill": top_skill,
         "roles": sorted(df["job_title"].dropna().unique().tolist()),
         "locations": sorted(df["location"].dropna().unique().tolist()),
@@ -282,8 +285,9 @@ def predict_salary():
     predicted_salary = _predict_salary_for_profile(job_title, location, experience_level, skills)
 
     # Role benchmark from dataset
+    salary_col = "annual_salary_inr" if "annual_salary_inr" in DATASET.columns else "annual_salary_usd"
     role_df = DATASET[DATASET["job_title"] == job_title] if not DATASET.empty else pd.DataFrame()
-    role_avg = float(role_df["annual_salary_usd"].mean()) if not role_df.empty else float(MARKET_STATS["avg_salary"])
+    role_avg = float(role_df[salary_col].mean()) if not role_df.empty else float(MARKET_STATS["avg_salary"])
     market_avg = float(MARKET_STATS["avg_salary"]) or predicted_salary
     delta_vs_role_pct = round(((predicted_salary - role_avg) / role_avg) * 100, 1) if role_avg > 0 else 0.0
 
@@ -316,9 +320,10 @@ def predict_salary():
             "experience_level": experience_level,
             "skills": skills,
             "predicted_salary": round(predicted_salary, 0),
+            "currency": "INR",
             "formatted_salary": format_currency(predicted_salary),
-            "salary_range_low": format_currency(max(0.0, predicted_salary - float(METRICS.get("mae", 21000)))),
-            "salary_range_high": format_currency(predicted_salary + float(METRICS.get("mae", 21000))),
+            "salary_range_low": format_currency(max(0.0, predicted_salary - float(METRICS.get("mae", 250000)))),
+            "salary_range_high": format_currency(predicted_salary + float(METRICS.get("mae", 250000))),
             "role_avg_salary": format_currency(role_avg),
             "delta_vs_role_pct": delta_vs_role_pct,
             "model_r2_pct": r2_pct,

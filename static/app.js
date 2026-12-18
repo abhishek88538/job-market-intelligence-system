@@ -89,9 +89,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
             modelBadgeText.innerHTML = `Model R²: <strong>${r2}</strong> &bull; <strong>${totalPostings}</strong> Postings`;
             kpiPostings.textContent = totalPostings;
-            kpiAvgSalary.textContent = stats.avg_salary_formatted || '$0';
+            kpiAvgSalary.textContent = stats.avg_salary_formatted || '₹0';
             kpiTopSkill.textContent = toTitleCase(stats.top_skill || 'python');
-            kpiMaxSalary.textContent = stats.max_salary_formatted || '$0';
+            kpiMaxSalary.textContent = stats.max_salary_formatted || '₹0';
 
             populateSelect(roleSelect, stats.roles || []);
             populateSelect(resumeRoleSelect, stats.roles || []);
@@ -238,7 +238,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
         predictedSalaryVal.textContent = `${data.formatted_salary} / yr`;
         predictedSalaryVal.style.color = color;
-        salaryTierDesc.textContent = meta.description || 'Estimated annual compensation in USD.';
+        salaryTierDesc.textContent = meta.description || 'Estimated annual compensation in INR (₹).';
 
         salaryRangeVal.textContent = `${data.salary_range_low} – ${data.salary_range_high}`;
         roleAvgVal.textContent = data.role_avg_salary;

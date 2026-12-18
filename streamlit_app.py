@@ -139,8 +139,9 @@ def main():
         st.subheader("Market Summary KPIs")
         c1, c2, c3, c4 = st.columns(4)
 
-        avg_sal = filtered_df["annual_salary_usd"].mean()
-        max_sal = filtered_df["annual_salary_usd"].max()
+        salary_col = "annual_salary_inr" if "annual_salary_inr" in filtered_df.columns else "annual_salary_usd"
+        avg_sal = filtered_df[salary_col].mean()
+        max_sal = filtered_df[salary_col].max()
         
         # Skill frequency calculations for KPI
         all_skills = [s for skills in filtered_df["extracted_skills"] for s in skills]
@@ -161,8 +162,8 @@ def main():
         with col_left:
             st.markdown("### 💰 Salary Distribution by Role")
             fig_box = px.box(
-                filtered_df, x="annual_salary_usd", y="job_title", color="job_title",
-                labels={"annual_salary_usd": "Annual Salary ($USD)", "job_title": "Job Role"},
+                filtered_df, x=salary_col, y="job_title", color="job_title",
+                labels={salary_col: "Annual Salary (₹ INR)", "job_title": "Job Role"},
                 color_discrete_sequence=px.colors.qualitative.Bold
             )
             fig_box.update_layout(showlegend=False, height=420)
@@ -216,14 +217,14 @@ def main():
         skill_salaries = []
         for skill in skill_freq_df["skill"].head(30):
             has_skill_mask = filtered_df["extracted_skills"].apply(lambda s_list: skill in s_list)
-            avg_s = filtered_df[has_skill_mask]["annual_salary_usd"].mean()
+            avg_s = filtered_df[has_skill_mask][salary_col].mean()
             if not np.isnan(avg_s):
                 skill_salaries.append({"skill": skill, "avg_salary": avg_s, "count": has_skill_mask.sum()})
 
         skill_sal_df = pd.DataFrame(skill_salaries).sort_values(by="avg_salary", ascending=False)
         fig_sal_skill = px.bar(
             skill_sal_df.head(15), x="skill", y="avg_salary", color="avg_salary",
-            color_continuous_scale="Viridis", labels={"avg_salary": "Average Salary ($)", "skill": "Skill"}
+            color_continuous_scale="Viridis", labels={"avg_salary": "Average Salary (₹)", "skill": "Skill"}
         )
         fig_sal_skill.update_layout(height=400)
         st.plotly_chart(fig_sal_skill, use_container_width=True)
@@ -270,7 +271,7 @@ def main():
                 predicted_sal = model.predict(transformed_sample)[0]
 
                 st.balloons()
-                st.success(f"### Estimated Base Annual Salary: **{format_currency(predicted_sal)} USD**")
+                st.success(f"### Estimated Base Annual Salary: **{format_currency(predicted_sal)} INR**")
 
     # TAB 4: RESUME MATCH & SKILL GAP ANALYZER
     with tab4:

@@ -1,11 +1,16 @@
 import unittest
 from app import app
+from src.utils.helpers import format_currency
 
 
 class TestFlaskAPI(unittest.TestCase):
     def setUp(self):
         app.config["TESTING"] = True
         self.client = app.test_client()
+
+    def test_format_currency_inr(self):
+        self.assertEqual(format_currency(1250000), "₹12,50,000")
+        self.assertEqual(format_currency(85000), "₹85,000")
 
     def test_home_page_loads(self):
         response = self.client.get("/")
@@ -17,14 +22,17 @@ class TestFlaskAPI(unittest.TestCase):
         self.assertEqual(response.status_code, 200)
         data = response.get_json()
         self.assertEqual(data["model_name"], "Random Forest Regressor")
+        self.assertEqual(data["currency"], "INR")
         self.assertGreater(data["total_postings"], 0)
         self.assertIn("roles", data)
         self.assertIn("top_skills", data)
+        for city in ["Noida, India", "Mumbai, India", "Pune, India", "Gurugram, India"]:
+            self.assertIn(city, data["locations"])
 
     def test_predict_salary_success(self):
         payload = {
             "job_title": "Data Scientist",
-            "location": "San Francisco, CA",
+            "location": "Mumbai, India",
             "experience_level": "Senior Level",
             "skills": ["python", "sql", "scikit-learn", "pandas"],
         }
@@ -32,7 +40,9 @@ class TestFlaskAPI(unittest.TestCase):
         self.assertEqual(response.status_code, 200)
         data = response.get_json()
         self.assertEqual(data["status"], "success")
-        self.assertGreater(data["predicted_salary"], 50000)
+        self.assertEqual(data["currency"], "INR")
+        self.assertTrue(data["formatted_salary"].startswith("₹"))
+        self.assertGreater(data["predicted_salary"], 300000)
         self.assertEqual(len(data["experience_breakdown"]), 4)
 
     def test_predict_salary_missing_fields(self):
@@ -57,4 +67,3 @@ class TestFlaskAPI(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
-

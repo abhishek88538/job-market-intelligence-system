@@ -7,7 +7,7 @@ An end-to-end data engineering, Natural Language Processing (NLP), and Machine L
 ## 🌟 Features
 
 - **🎨 Modern Glassmorphism Web Interface**: Dark-mode aesthetic with real-time interactive feedback, glowing ambient gradients, and responsive layout.
-- **🤖 ML Salary Predictor (`/predict`)**: Predicts annual USD compensation using a trained Random Forest Regressor across job roles, experience levels, locations, and 30 multi-hot skill vectors, with experience progression breakdowns.
+- **🤖 ML Salary Predictor (`/predict`)**: Predicts annual Indian Rupee (₹ / INR) compensation using a trained Random Forest Regressor across job roles, experience levels, Indian & global tech hubs (including Bengaluru, Mumbai, Pune, Gurugram, Noida), and 30 multi-hot skill vectors, with experience progression breakdowns.
 - **🎯 Resume & Skill Gap Analyzer (`/api/analyze-resume`)**: Extracts canonical technical & soft skills from resume text via regex entity boundaries and taxonomy normalization, benchmarking against target role demand.
 - **📊 Market & NLP Skill Intelligence (`/api/stats`)**: Visualizes top demanded skills, salary benchmarks by role, and hiring volume by location across 3,500+ job postings.
 - **📜 Session History Log**: Tracks recent salary predictions and resume analyses with timestamps and benchmarks.
@@ -21,9 +21,9 @@ An end-to-end data engineering, Natural Language Processing (NLP), and Machine L
 - **Feature Engineering:** `OneHotEncoder` on `job_title`, `location`, `experience_level` + top 30 NLP-extracted binary skill indicators
 - **Model Architecture:** `RandomForestRegressor` (`n_estimators=100`, `max_depth=15`)
 - **Evaluation Metrics (`models/metrics.json`):**
-  - **$R^2$ Score:** `0.7834`
-  - **MAE:** `$21,104.61`
-  - **RMSE:** `$26,370.77`
+  - **$R^2$ Score:** `0.8236`
+  - **MAE:** `₹3,39,698.98`
+  - **RMSE:** `₹4,44,748.43`
 
 ---
 
