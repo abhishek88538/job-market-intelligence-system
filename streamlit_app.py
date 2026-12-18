@@ -151,8 +151,9 @@ def main():
             st.markdown(f'<div class="metric-card"><div class="metric-label">Total Job Postings</div><div class="metric-value">{len(filtered_df):,}</div></div>', unsafe_allow_html=True)
         with c2:
             st.markdown(f'<div class="metric-card"><div class="metric-label">Average Annual Salary</div><div class="metric-value">{format_currency(avg_sal)}</div></div>', unsafe_allow_html=True)
+        top_skill_display = "AI / ML" if top_skill == "ai/ml" else top_skill.title()
         with c3:
-            st.markdown(f'<div class="metric-card"><div class="metric-label">Top Demanded Tech Skill</div><div class="metric-value">{top_skill.title()}</div></div>', unsafe_allow_html=True)
+            st.markdown(f'<div class="metric-card"><div class="metric-label">Top Demanded Tech Skill</div><div class="metric-value">{top_skill_display}</div></div>', unsafe_allow_html=True)
         with c4:
             st.markdown(f'<div class="metric-card"><div class="metric-label">Max Compensation</div><div class="metric-value">{format_currency(max_sal)}</div></div>', unsafe_allow_html=True)
 

@@ -23,6 +23,7 @@ class TestFlaskAPI(unittest.TestCase):
         data = response.get_json()
         self.assertEqual(data["model_name"], "Random Forest Regressor")
         self.assertEqual(data["currency"], "INR")
+        self.assertEqual(data["top_skill"], "ai/ml")
         self.assertGreater(data["total_postings"], 0)
         self.assertIn("roles", data)
         self.assertIn("top_skills", data)

@@ -24,6 +24,7 @@ SKILL_TAXONOMY = {
         "hadoop", "hive", "cassandra", "dynamodb"
     ],
     "ML & Analytics Concepts": [
+        "ai/ml", "ai ml", "ai & ml", "artificial intelligence",
         "machine learning", "deep learning", "nlp", "natural language processing",
         "computer vision", "time series", "a/b testing", "data mining",
         "predictive modeling", "statistical analysis", "neural networks",
@@ -38,6 +39,9 @@ SKILL_TAXONOMY = {
 
 # Alias mappings for canonical normalization (e.g. sklearn -> scikit-learn)
 SKILL_ALIASES = {
+    "ai ml": "ai/ml",
+    "ai & ml": "ai/ml",
+    "artificial intelligence": "ai/ml",
     "sklearn": "scikit-learn",
     "golang": "go",
     "k8s": "kubernetes",

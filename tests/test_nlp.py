@@ -15,11 +15,12 @@ class TestSkillExtractor(unittest.TestCase):
         self.assertIn("machine learning", skills)
 
     def test_alias_normalization(self):
-        text = "Experience with sklearn, postgres, and k8s required."
+        text = "Experience with sklearn, postgres, k8s, and AI ML required."
         skills = self.extractor.extract_skills(text)
         self.assertIn("scikit-learn", skills)
         self.assertIn("postgresql", skills)
         self.assertIn("kubernetes", skills)
+        self.assertIn("ai/ml", skills)
 
 if __name__ == "__main__":
     unittest.main()

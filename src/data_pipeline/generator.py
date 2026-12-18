@@ -65,17 +65,17 @@ LOCATION_MULTIPLIERS = {
 }
 
 ROLE_SKILLS_POOL = {
-    "Data Scientist": ["python", "sql", "scikit-learn", "pandas", "numpy", "machine learning", "r", "statistics", "data visualization", "tableau", "a/b testing"],
-    "Senior Data Scientist": ["python", "sql", "scikit-learn", "pandas", "pytorch", "deep learning", "nlp", "a/b testing", "mlops", "aws", "cross-functional"],
-    "Machine Learning Engineer": ["python", "pytorch", "tensorflow", "scikit-learn", "docker", "kubernetes", "mlops", "aws", "fastapi", "git", "ci/cd", "mlflow"],
-    "Data Engineer": ["sql", "python", "spark", "postgresql", "snowflake", "airflow", "kafka", "dbt", "aws", "bigquery", "docker"],
-    "Senior Data Engineer": ["sql", "python", "pyspark", "snowflake", "databricks", "airflow", "kafka", "dbt", "gcp", "terraform", "kubernetes"],
-    "AI Research Engineer": ["python", "pytorch", "transformers", "deep learning", "nlp", "large language models", "computer vision", "c++", "gpu", "rag"],
-    "Full Stack Developer": ["javascript", "typescript", "react", "node.js", "html", "css", "postgresql", "docker", "git", "express", "aws"],
-    "Backend Software Engineer": ["python", "go", "java", "c++", "postgresql", "redis", "fastapi", "docker", "kubernetes", "system design", "git"],
-    "DevOps / MLOps Engineer": ["docker", "kubernetes", "terraform", "aws", "azure", "ci/cd", "jenkins", "ansible", "mlflow", "python", "bash"],
-    "Data Analyst": ["sql", "excel", "tableau", "power bi", "python", "data visualization", "pandas", "communication", "problem solving"],
-    "Lead Analytics Engineer": ["sql", "dbt", "snowflake", "python", "bigquery", "data modeling", "git", "tableau", "leadership", "agile"]
+    "Data Scientist": ["ai/ml", "python", "sql", "scikit-learn", "pandas", "numpy", "machine learning", "r", "statistics", "data visualization", "tableau", "a/b testing"],
+    "Senior Data Scientist": ["ai/ml", "python", "sql", "scikit-learn", "pandas", "pytorch", "deep learning", "nlp", "a/b testing", "mlops", "aws", "cross-functional"],
+    "Machine Learning Engineer": ["ai/ml", "python", "pytorch", "tensorflow", "scikit-learn", "docker", "kubernetes", "mlops", "aws", "fastapi", "git", "ci/cd", "mlflow"],
+    "Data Engineer": ["ai/ml", "sql", "python", "spark", "postgresql", "snowflake", "airflow", "kafka", "dbt", "aws", "bigquery", "docker"],
+    "Senior Data Engineer": ["ai/ml", "sql", "python", "pyspark", "snowflake", "databricks", "airflow", "kafka", "dbt", "gcp", "terraform", "kubernetes"],
+    "AI Research Engineer": ["ai/ml", "python", "pytorch", "transformers", "deep learning", "nlp", "large language models", "computer vision", "c++", "gpu", "rag"],
+    "Full Stack Developer": ["ai/ml", "javascript", "typescript", "react", "node.js", "html", "css", "postgresql", "docker", "git", "express", "aws"],
+    "Backend Software Engineer": ["ai/ml", "python", "go", "java", "c++", "postgresql", "redis", "fastapi", "docker", "kubernetes", "system design", "git"],
+    "DevOps / MLOps Engineer": ["ai/ml", "docker", "kubernetes", "terraform", "aws", "azure", "ci/cd", "jenkins", "ansible", "mlflow", "python", "bash"],
+    "Data Analyst": ["ai/ml", "sql", "excel", "tableau", "power bi", "python", "data visualization", "pandas", "communication", "problem solving"],
+    "Lead Analytics Engineer": ["ai/ml", "sql", "dbt", "snowflake", "python", "bigquery", "data modeling", "git", "tableau", "leadership", "agile"]
 }
 
 class JobDataGenerator:
@@ -108,13 +108,26 @@ class JobDataGenerator:
             pool = ROLE_SKILLS_POOL[role]
             chosen_skills = random.sample(pool, k=min(len(pool), random.randint(5, 8)))
 
-            # Build description
+            # Build realistic description with AI/ML demand & varied soft skills
+            ai_ml_clause = (
+                "Focus areas include building scalable AI/ML powered solutions and intelligent automation. "
+                if random.random() < 0.88
+                else "Focus areas include building scalable enterprise software systems. "
+            )
+            soft_skill_clauses = [
+                "Collaborate with cross-functional engineering teams.",
+                "Work in an Agile delivery environment.",
+                "Apply strong problem solving skills to real-world systems.",
+                "Maintain clean code with git version control workflows.",
+                "Partner closely with product and leadership stakeholders.",
+            ]
+            chosen_soft_clause = random.choice(soft_skill_clauses)
+
             description = (
                 f"We are hiring a {exp_level} {role} at {company} in {location}. "
                 f"The ideal candidate will have strong proficiency in {', '.join(chosen_skills[:-1])} and {chosen_skills[-1]}. "
-                f"Responsibilities include developing robust solutions using {chosen_skills[0]} and {chosen_skills[1]}, "
-                f"collaborating with cross-functional teams in an Agile environment. "
-                f"Must possess strong problem solving skills, git version control knowledge, and passion for technology."
+                f"Responsibilities include developing robust solutions using {chosen_skills[0]} and {chosen_skills[1]}. "
+                f"{ai_ml_clause}{chosen_soft_clause}"
             )
 
             post_date = start_date + datetime.timedelta(days=random.randint(0, 90))

@@ -526,6 +526,17 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     function toTitleCase(str) {
+        const upperMap = {
+            'ai/ml': 'AI / ML',
+            'sql': 'SQL',
+            'nlp': 'NLP',
+            'aws': 'AWS',
+            'gcp': 'GCP',
+            'ci/cd': 'CI/CD',
+            'rag': 'RAG'
+        };
+        const lower = String(str).toLowerCase().trim();
+        if (upperMap[lower]) return upperMap[lower];
         return String(str).replace(/\b\w/g, c => c.toUpperCase());
     }
 

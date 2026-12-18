@@ -21,9 +21,9 @@ An end-to-end data engineering, Natural Language Processing (NLP), and Machine L
 - **Feature Engineering:** `OneHotEncoder` on `job_title`, `location`, `experience_level` + top 30 NLP-extracted binary skill indicators
 - **Model Architecture:** `RandomForestRegressor` (`n_estimators=100`, `max_depth=15`)
 - **Evaluation Metrics (`models/metrics.json`):**
-  - **$R^2$ Score:** `0.8236`
-  - **MAE:** `₹3,39,698.98`
-  - **RMSE:** `₹4,44,748.43`
+  - **$R^2$ Score:** `0.8145`
+  - **MAE:** `₹3,36,217.65`
+  - **RMSE:** `₹4,28,077.78`
 
 ---
 
